@@ -40,4 +40,4 @@ portfolio/
 - Never put secrets in code; use .env files and keep them in .gitignore
 
 ## Current phase
-Phase 0: Setup  <!-- update this line when you move to the next phase -->
+Phase 2: React + Vite  <!-- update this line when you move to the next phase -->
