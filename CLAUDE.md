@@ -40,4 +40,4 @@ portfolio/
 - Never put secrets in code; use .env files and keep them in .gitignore
 
 ## Current phase
-Phase 2: React + Vite  <!-- update this line when you move to the next phase -->
+Phase 4: PostgreSQL (Neon) + Prisma  <!-- update this line when you move to the next phase -->
