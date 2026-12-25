@@ -40,4 +40,4 @@ portfolio/
 - Never put secrets in code; use .env files and keep them in .gitignore
 
 ## Current phase
-Phase 4: PostgreSQL (Neon) + Prisma  <!-- update this line when you move to the next phase -->
+Deployment: Render backend hosting (Phase 4 complete; Cloudflare frontend hosting already live)  <!-- update this line when you move to the next phase -->

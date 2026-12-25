@@ -103,3 +103,39 @@ Concepts to go back and study:
 
 Phase 3 closed here. Next: Phase 4, PostgreSQL (Neon) + Prisma, to replace
 the empty in-memory `projects` array with a real database.
+
+## Step 4 — Neon + Prisma database (2026-12-25)
+
+Created a Neon Postgres project (console.neon.tech, free tier), linked it
+with the Neon CLI (`neon init`), which populated `server/.env` with a real
+`DATABASE_URL` and installed a Neon Claude Code plugin. Ran
+`npx prisma migrate dev --name init`, which created the actual `Project`
+table in that live database from `prisma/schema.prisma`.
+`GET /api/projects` now queries real Postgres via Prisma Client — still
+returns `[]` since no project rows exist yet, but it's a real database
+query, not a hardcoded array.
+
+Concepts to go back and study:
+- **Migrations** — `prisma/migrations/20261225193150_init/migration.sql`
+  is the actual SQL (`CREATE TABLE "Project" (...)`) that `migrate dev`
+  generated from the schema and ran against Neon. Worth opening that file
+  to see the SQL Prisma wrote on your behalf.
+- **Why the frontend didn't need to change** — `Projects.jsx` was already
+  written to fetch from `/api/projects` and expects a list back; it has no
+  idea whether that list came from a JS array or Postgres. This is the
+  payoff of the frontend/backend split from Phase 3.
+- **Neon branching** (not yet used here, worth reading about) — Neon lets
+  you create a separate copy of the database per feature/environment
+  (like a Git branch, but for data), e.g. a "dev" branch vs. "production."
+  We're using the single default "production" branch for now since this
+  is a personal project with no real users yet.
+- **`DATABASE_URL` vs `DATABASE_URL_UNPOOLED`** — Neon gives two
+  connection strings; the pooled one (`DATABASE_URL`) is what a normal
+  app server should use, the unpooled one is for tools that need a direct
+  connection (like running migrations in some setups). Worth reading
+  Neon's docs on connection pooling to understand why both exist.
+
+Phase 4 closed here. Core app (frontend + backend + database) is now
+feature-complete locally. Remaining work is hosting it live: Cloudflare
+Pages for `client/` (done — see deployment notes) and Render for `server/`
+(pending), then wiring the deployed frontend to the deployed backend.
